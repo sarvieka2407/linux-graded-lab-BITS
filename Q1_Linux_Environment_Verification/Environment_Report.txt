@@ -1,0 +1,150 @@
+LINUX ENVIRONMENT VERIFICATION REPORT
+
+Name:
+Date:
+
+============================================================
+1. Username Verification
+============================================================
+
+Command:
+whoami
+
+Output:
+sarvieka
+
+Observation:
+The whoami command displays the username of the currently logged-in user. This confirms which account is currently active on the Linux system and verifies that I am using the intended user account.
+
+------------------------------------------------------------
+
+Command:
+groups
+
+Output:
+staff everyone localaccounts _appserverusr admin _appserveradm com.apple.sharepoint.group.1 _appstore _lpadmin _lpoperator _developer _analyticsusers com.apple.access_ftp com.apple.access_screensharing com.apple.access_ssh com.apple.access_remote_ae
+
+
+Observation:
+The groups command lists all groups associated with the current user. These groups determine the permissions and access rights available to the user on the system.
+
+============================================================
+2. Current Shell
+============================================================
+
+Command:
+echo $SHELL
+
+Output:
+/bin/zsh
+
+Observation:
+The command displays the default shell assigned to the current user. The shell acts as the interface between the user and the Linux operating system.
+
+============================================================
+3. Current Working Directory
+============================================================
+
+Command:
+pwd
+
+Output:
+/Users/sarvieka
+
+Observation:
+The pwd command prints the current working directory. It helps identify the exact location where commands are being executed.
+
+============================================================
+4. Files and Directories
+============================================================
+
+Command:
+ls -la
+
+Output:
+total 1720
+drwxr-x---+   54 sarvieka  staff    1728  3 Jul 23:23 .
+drwxr-xr-x     5 root      admin     160 28 Apr 05:21 ..
+drwxr-xr-x@    5 sarvieka  staff     160 19 Mar 23:38 .antigravity
+drwxr-xr-x@    5 sarvieka  staff     160 10 Jun 13:07 .antigravity-ide
+drwxr-xr-x@    6 sarvieka  staff     192 13 Jun 15:05 .cache
+-r--------     1 sarvieka  staff       7  6 Jul  2025 .CFUserTextEncoding
+drwxr-xr-x@    6 sarvieka  staff     192 13 Jun 14:59 .claude
+-rw-------@    1 sarvieka  staff   24032 15 Jun 22:13 .claude.json
+drwxr-xr-x@    3 sarvieka  staff      96 15 May 14:23 .cline
+drwxr-xr-x@   12 sarvieka  staff     384 15 May 16:17 .docker
+-rw-r--r--@    1 sarvieka  staff   14340  1 Jul 03:31 .DS_Store
+drwxr-xr-x@    7 sarvieka  staff     224 28 May 15:48 .gemini
+-rw-r--r--     1 sarvieka  staff      56 31 Aug  2025 .gitconfig
+drwxr-xr-x     4 sarvieka  staff     128  8 Aug  2025 .idlerc
+-rw-------     1 sarvieka  staff      20 19 Jun 23:50 .lesshst
+drwxr-xr-x@    5 sarvieka  staff     160 13 Jun 14:57 .local
+drwxr-xr-x@    3 sarvieka  staff      96 14 Jun 01:20 .m2
+-rw-------     1 sarvieka  staff      33  3 May 14:19 .mysql_history
+-rw-------     1 sarvieka  staff       0  3 May 14:21 .node_repl_history
+drwxr-xr-x@    7 sarvieka  staff     224 18 May 14:39 .npm
+drwxr-xr-x@    2 sarvieka  staff      64 28 Jun 13:55 .securecoder
+-rw-------@    1 sarvieka  staff     405  3 Jul 16:26 .sqlite_history
+drwx------     7 sarvieka  staff     224 17 May 12:11 .ssh
+drwxr-xr-x     5 sarvieka  staff     160 26 Sep  2025 .swiftpm
+-rw-------     1 sarvieka  staff   12288  1 Sep  2025 .swo
+-rw-------     1 sarvieka  staff   12288  1 Sep  2025 .swp
+drwx------+ 1011 sarvieka  staff   32352  3 Jul 16:07 .Trash
+-rw-------     1 sarvieka  staff   12894  1 Sep  2025 .viminfo
+drwxr-xr-x@    5 sarvieka  staff     160  6 Jul  2025 .vscode
+drwxr-xr-x     7 sarvieka  staff     224  3 Jul 14:43 .wakatime
+-rw-r--r--     1 sarvieka  staff     181 18 Feb 23:45 .wakatime.cfg
+-rw-r--r--     1 sarvieka  staff     166  8 Aug  2025 .zprofile
+-rw-------@    1 sarvieka  staff   23162  3 Jul 16:26 .zsh_history
+drwx------    20 sarvieka  staff     640  3 Jul 23:23 .zsh_sessions
+-rw-r--r--     1 sarvieka  staff      37 13 Jun 14:59 .zshrc
+drwx------@    5 sarvieka  staff     160  2 Sep  2025 Applications
+drwxr-xr-x    12 sarvieka  staff     384 14 Jun 01:20 codecrafters-shell-java
+drwx------@   41 sarvieka  staff    1312  3 Jul 23:23 Desktop
+drwx------@    4 sarvieka  staff     128 15 May 14:40 Documents
+drwx------+  126 sarvieka  staff    4032 30 Jun 18:10 Downloads
+-rw-r--r--     1 sarvieka  staff     556 22 Aug  2025 hello_world.java
+-rw-r--r--     1 sarvieka  staff     647 27 Aug  2025 Helloworld.class
+drwx------@   97 sarvieka  staff    3104 29 Apr 09:14 Library
+drwx------     6 sarvieka  staff     192  6 Jul  2025 Movies
+drwx------+    4 sarvieka  staff     128 15 Aug  2025 Music
+-rw-r--r--     1 sarvieka  staff       0 11 Aug  2025 notes.txt
+drwxr-xr-x@    9 sarvieka  staff     288 29 Sep  2025 paddle-or-perish
+drwx------+    5 sarvieka  staff     160  6 Jul  2025 Pictures
+drwxr-xr-x@   22 sarvieka  staff     704 29 Sep  2025 project-1
+drwxr-xr-x@   14 sarvieka  staff     448 27 Sep  2025 project-2
+drwxr-xr-x+    4 sarvieka  staff     128  6 Jul  2025 Public
+drwxr-xr-x    17 sarvieka  staff     544  6 Nov  2025 python
+drwxr-xr-x     5 sarvieka  staff     160  1 Apr 03:35 sakila-db
+-rw-r--r--     1 sarvieka  staff  732422  1 May 01:34 sakila-db.tar.gz
+sarvieka@Sarviekas-MacBook-Air ~ % 
+
+Observation:
+The ls -la command lists all files and directories, including hidden files. It also displays important details such as permissions, ownership, file size, and modification date.
+
+============================================================
+5. Network Connectivity Verification
+============================================================
+
+Command:
+ping -c 4 google.com
+
+Output:
+64 bytes from 192.178.134.138: icmp_seq=0 ttl=107 time=45.867 ms
+64 bytes from 192.178.134.138: icmp_seq=1 ttl=107 time=78.388 ms
+64 bytes from 192.178.134.138: icmp_seq=2 ttl=107 time=91.310 ms
+64 bytes from 192.178.134.138: icmp_seq=3 ttl=107 time=71.942 ms
+
+--- google.com ping statistics ---
+4 packets transmitted, 4 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 45.867/71.877/91.310/16.557 ms
+
+
+Observation:
+The ping command checks whether the system can communicate with another host over the network. Successful replies indicate that the network connection is functioning properly.
+
+============================================================
+Conclusion
+============================================================
+
+The Linux environment was successfully verified. User information, shell details, current directory, workspace contents, and network connectivity were examined and found to be functioning correctly.

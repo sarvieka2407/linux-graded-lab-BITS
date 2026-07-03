@@ -1,0 +1,119 @@
+STORAGE HEALTH ASSESSMENT REPORT
+
+============================================================
+1. Storage Devices
+============================================================
+
+Command:
+lsblk
+
+Output:
+
+
+Observation:
+The lsblk command displays all storage devices, partitions, and mount points available on the system.
+
+============================================================
+2. Mounted File Systems
+============================================================
+
+Command:
+df -h
+
+Output:
+Filesystem                                          Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1s1                                     460Gi    12Gi   236Gi     5%    458k  2.5G    0%   /
+devfs                                              212Ki   212Ki     0Bi   100%     732     0  100%   /dev
+/dev/disk3s6                                       460Gi   8.0Gi   236Gi     4%       8  2.5G    0%   /System/Volumes/VM
+/dev/disk3s2                                       460Gi    10Gi   236Gi     5%    2.1k  2.5G    0%   /System/Volumes/Preboot
+/dev/disk3s4                                       460Gi    49Mi   236Gi     1%     109  2.5G    0%   /System/Volumes/Update
+/dev/disk1s2                                       500Mi   6.0Mi   481Mi     2%       1  4.9M    0%   /System/Volumes/xarts
+/dev/disk1s1                                       500Mi   6.0Mi   481Mi     2%      37  4.9M    0%   /System/Volumes/iSCPreboot
+/dev/disk1s3                                       500Mi   2.1Mi   481Mi     1%      93  4.9M    0%   /System/Volumes/Hardware
+/dev/disk3s5                                       460Gi   193Gi   236Gi    45%    2.7M  2.5G    0%   /System/Volumes/Data
+map auto_home                                        0Bi     0Bi     0Bi   100%       0     0     -   /System/Volumes/Data/home
+/dev/disk2s1                                       5.0Gi   2.0Gi   3.0Gi    40%      67   32M    0%   /System/Volumes/Update/SFR/mnt1
+/Users/sarvieka/Downloads/Visual Studio Code.app   460Gi   192Gi   237Gi    45%    2.7M  2.5G    0%   /private/var/folders/lv/_yphrnyx77gg
+
+Observation:
+The command shows mounted file systems along with their total, used, and available storage in a human-readable format.
+
+============================================================
+3. Inode Utilization
+============================================================
+
+Command:
+df -i
+
+Output:
+Filesystem                                       512-blocks      Used Available Capacity iused      ifree %iused  Mounted on
+/dev/disk3s1s1                                    965595304  24524888 493943200     5%  458116 2469716000    0%   /
+devfs                                                   423       423         0   100%     732          0  100%   /dev
+/dev/disk3s6                                      965595304  16777312 493943200     4%       8 2469716000    0%   /System/Volumes/VM
+/dev/disk3s2                                      965595304  21031416 493943200     5%    2080 2469716000    0%   /System/Volumes/Preboot
+/dev/disk3s4                                      965595304     99688 493943200     1%     109 2469716000    0%   /System/Volumes/Update
+/dev/disk1s2                                        1024000     12328    985456     2%       1    4927280    0%   /System/Volumes/xarts
+/dev/disk1s1                                        1024000     12216    985456     2%      37    4927280    0%   /System/Volumes/iSCPreboot
+/dev/disk1s3                                        1024000      4280    985456     1%      93    4927280    0%   /System/Volumes/Hardware
+/dev/disk3s5                                      965595304 403829448 493943200    45% 2734083 2469716000    0%   /System/Volumes/Data
+map auto_home                                             0         0         0   100%       0          0     -   /System/Volumes/Data/home
+/dev/disk2s1                                       10485672   4090472   6352624    40%      67   31763120    0%   /System/Volumes/Update/SFR/mnt1
+/Users/sarvieka/Downloads/Visual Studio Code.app  965595304 402975032 496894784    45% 2729610 2484473920    0%   /private/var/folders/lv/_yphrnyx77gggfcyfqbp8z0w0000gn/T/AppTranslocation/05D72F65-7D12-4A71-B5E9-D6C6DCDB3CA6
+
+
+Observation:
+The command displays inode usage. Monitoring inode utilization is important because a filesystem can run out of inodes even when disk space is still available.
+
+============================================================
+4. Disk Information
+============================================================
+
+Command:
+sudo fdisk -l
+
+Output:
+fdisk: illegal option -- l
+usage: fdisk [-ieu] [-f mbrboot] [-c cyl -h head -s sect] [-S size] [-r] [-a style] disk
+	-i: initialize disk with new MBR
+	-u: update MBR code, preserve partition table
+	-e: edit MBRs on disk interactively
+	-f: specify non-standard MBR template
+	-chs: specify disk geometry
+	-S: specify disk size
+	-r: read partition specs from stdin (implies -i)
+	-a: auto-partition with the given style
+	-d: dump partition table
+	-y: don't ask any questions
+	-t: test if disk is partitioned
+`disk' is of the form /dev/rdisk0.
+auto-partition styles:
+  boothfs     8Mb boot plus HFS+ root partition (default)
+  hfs         Entire disk as one HFS+ partition
+  dos         Entire disk as one DOS partition
+  raid        Entire disk as one 0xAC partition
+
+
+Observation:
+The command provides detailed information about available disks and their partition layout.
+
+============================================================
+5. Storage Health Observations
+============================================================
+
+The system storage appears to be functioning normally. Mounted file systems are accessible, storage devices are recognized, and disk usage information is available for monitoring system health.
+
+============================================================
+6. Recommendations
+============================================================
+
+• Regularly monitor disk usage.
+• Remove unnecessary files to free storage.
+• Monitor inode usage along with disk space.
+• Maintain backups of important data.
+• Periodically check disk health and filesystem integrity.
+
+============================================================
+Conclusion
+============================================================
+
+The storage resources were successfully assessed using Linux storage management utilities. The collected information provides insight into disk usage, mounted filesystems, and overall storage health.

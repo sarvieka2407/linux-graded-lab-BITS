@@ -1,0 +1,79 @@
+FILE ACCESS AND I/O INVESTIGATION REPORT
+
+============================================================
+1. Open Files
+============================================================
+
+Command:
+lsof
+
+Observation:
+The lsof command lists all files currently opened by running processes. Linux treats many resources as files, including devices and network sockets.
+
+============================================================
+2. Resource Limits
+============================================================
+
+Command:
+ulimit -a
+
+Output:
+-t: cpu time (seconds)              unlimited
+-f: file size (blocks)              unlimited
+-d: data seg size (kbytes)          unlimited
+-s: stack size (kbytes)             8176
+-c: core file size (blocks)         0
+-v: address space (kbytes)          unlimited
+-l: locked-in-memory size (kbytes)  unlimited
+-u: processes                       2666
+-n: file descriptors                256
+
+
+Observation:
+The command displays resource limits such as maximum open files, process limits, and stack size available to the current user.
+
+============================================================
+3. Output Redirection
+============================================================
+
+Command:
+echo "Hello Linux" > output.txt
+
+Observation:
+The > operator redirects standard output into a file, replacing any existing content.
+
+============================================================
+4. Append Output
+============================================================
+
+Command:
+echo "Second Line" >> output.txt
+
+Observation:
+The >> operator appends data to an existing file without overwriting previous content.
+
+============================================================
+5. Error Redirection
+============================================================
+
+Command:
+ls nonexistentfile 2> error.txt
+
+Observation:
+The 2> operator redirects standard error messages into a separate file.
+
+============================================================
+6. Standard Output + Error
+============================================================
+
+Command:
+ls . nonexistentfile > alloutput.txt 2>&1
+
+Observation:
+The command combines standard output and standard error into a single file for easier debugging.
+
+============================================================
+Conclusion
+============================================================
+
+Linux manages file input and output using file descriptors. Output and error streams can be redirected independently, making troubleshooting and logging more efficient.

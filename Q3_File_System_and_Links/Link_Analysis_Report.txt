@@ -1,0 +1,151 @@
+FILE SYSTEM AND LINK ANALYSIS REPORT
+
+============================================================
+1. Original File
+============================================================
+
+Command:
+echo "Linux Lab" > original.txt
+
+Observation:
+A sample file was created for demonstrating Linux links.
+
+============================================================
+2. Hard Link
+============================================================
+
+Command:
+ln original.txt hardlink.txt
+
+Observation:
+A hard link was created. It shares the same inode as the original file.
+
+============================================================
+3. Symbolic Link
+============================================================
+
+Command:
+ln -s original.txt softlink.txt
+
+Observation:
+A symbolic link was created that stores the pathname of the original file.
+
+============================================================
+4. Inode Numbers
+============================================================
+
+Command:
+ls -li
+
+Output:
+total 1464
+  736955 drwx------@   5 sarvieka  staff     160  2 Sep  2025 Applications
+39833952 drwxr-xr-x   12 sarvieka  staff     384 14 Jun 01:20 codecrafters-shell-java
+  265692 drwx------@  42 sarvieka  staff    1344  3 Jul 23:28 Desktop
+  265736 drwx------@   4 sarvieka  staff     128 15 May 14:40 Documents
+  265738 drwx------+ 126 sarvieka  staff    4032 30 Jun 18:10 Downloads
+42761509 -rw-r--r--    2 sarvieka  staff      10  3 Jul 23:31 hardlink.txt
+ 4238923 -rw-r--r--    1 sarvieka  staff     556 22 Aug  2025 hello_world.java
+ 4237087 -rw-r--r--    1 sarvieka  staff     647 27 Aug  2025 Helloworld.class
+  265694 drwx------@  97 sarvieka  staff    3104 29 Apr 09:14 Library
+  265734 drwx------    6 sarvieka  staff     192  6 Jul  2025 Movies
+  265688 drwx------+   4 sarvieka  staff     128 15 Aug  2025 Music
+ 3271492 -rw-r--r--    1 sarvieka  staff       0 11 Aug  2025 notes.txt
+42761509 -rw-r--r--    2 sarvieka  staff      10  3 Jul 23:31 original.txt
+ 8554510 drwxr-xr-x@   9 sarvieka  staff     288 29 Sep  2025 paddle-or-perish
+  265690 drwx------+   5 sarvieka  staff     160  6 Jul  2025 Pictures
+ 8494655 drwxr-xr-x@  22 sarvieka  staff     704 29 Sep  2025 project-1
+ 8514916 drwxr-xr-x@  14 sarvieka  staff     448 27 Sep  2025 project-2
+  265730 drwxr-xr-x+   4 sarvieka  staff     128  6 Jul  2025 Public
+ 7825233 drwxr-xr-x   17 sarvieka  staff     544  6 Nov  2025 python
+30176233 drwxr-xr-x    5 sarvieka  staff     160  1 Apr 03:35 sakila-db
+30176203 -rw-r--r--    1 sarvieka  staff  732422  1 May 01:34 sakila-db.tar.gz
+42761659 lrwxr-xr-x    1 sarvieka  staff      12  3 Jul 23:31 softlink.txt -> original.txt
+
+
+Observation:
+The original file and hard link share the same inode number, while the symbolic link has a different inode because it points to the file rather than sharing its data.
+
+============================================================
+5. Metadata
+============================================================
+
+Command:
+stat original.txt
+
+Output:
+16777233 42761509 -rw-r--r-- 2 sarvieka staff 0 10 "Jul  3 23:31:45 2026" "Jul  3 23:31:32 2026" "Jul  3 23:31:44 2026" "Jul  3 23:31:32 2026" 4096 8 0 original.txt
+
+Observation:
+The stat command displays detailed metadata including inode number, permissions, timestamps, ownership, and file size.
+
+============================================================
+6. Delete Original File
+============================================================
+
+Command:
+rm original.txt
+
+Command:
+ls -l
+
+Output:
+total 1464
+  736955 drwx------@   5 sarvieka  staff     160  2 Sep  2025 Applications
+39833952 drwxr-xr-x   12 sarvieka  staff     384 14 Jun 01:20 codecrafters-shell-java
+  265692 drwx------@  42 sarvieka  staff    1344  3 Jul 23:28 Desktop
+  265736 drwx------@   4 sarvieka  staff     128 15 May 14:40 Documents
+  265738 drwx------+ 126 sarvieka  staff    4032 30 Jun 18:10 Downloads
+42761509 -rw-r--r--    2 sarvieka  staff      10  3 Jul 23:31 hardlink.txt
+ 4238923 -rw-r--r--    1 sarvieka  staff     556 22 Aug  2025 hello_world.java
+ 4237087 -rw-r--r--    1 sarvieka  staff     647 27 Aug  2025 Helloworld.class
+  265694 drwx------@  97 sarvieka  staff    3104 29 Apr 09:14 Library
+  265734 drwx------    6 sarvieka  staff     192  6 Jul  2025 Movies
+  265688 drwx------+   4 sarvieka  staff     128 15 Aug  2025 Music
+ 3271492 -rw-r--r--    1 sarvieka  staff       0 11 Aug  2025 notes.txt
+42761509 -rw-r--r--    2 sarvieka  staff      10  3 Jul 23:31 original.txt
+ 8554510 drwxr-xr-x@   9 sarvieka  staff     288 29 Sep  2025 paddle-or-perish
+  265690 drwx------+   5 sarvieka  staff     160  6 Jul  2025 Pictures
+ 8494655 drwxr-xr-x@  22 sarvieka  staff     704 29 Sep  2025 project-1
+ 8514916 drwxr-xr-x@  14 sarvieka  staff     448 27 Sep  2025 project-2
+  265730 drwxr-xr-x+   4 sarvieka  staff     128  6 Jul  2025 Public
+ 7825233 drwxr-xr-x   17 sarvieka  staff     544  6 Nov  2025 python
+30176233 drwxr-xr-x    5 sarvieka  staff     160  1 Apr 03:35 sakila-db
+30176203 -rw-r--r--    1 sarvieka  staff  732422  1 May 01:34 sakila-db.tar.gz
+42761659 lrwxr-xr-x    1 sarvieka  staff      12  3 Jul 23:31 softlink.txt -> original.txt
+sarvieka@Sarviekas-MacBook-Air ~ % stat original.txt
+16777233 42761509 -rw-r--r-- 2 sarvieka staff 0 10 "Jul  3 23:31:45 2026" "Jul  3 23:31:32 2026" "Jul  3 23:31:44 2026" "Jul  3 23:31:32 2026" 4096 8 0 original.txt
+sarvieka@Sarviekas-MacBook-Air ~ % rm original.txt
+sarvieka@Sarviekas-MacBook-Air ~ % ls -l
+total 1456
+drwx------@   5 sarvieka  staff     160  2 Sep  2025 Applications
+drwxr-xr-x   12 sarvieka  staff     384 14 Jun 01:20 codecrafters-shell-java
+drwx------@  42 sarvieka  staff    1344  3 Jul 23:28 Desktop
+drwx------@   4 sarvieka  staff     128 15 May 14:40 Documents
+drwx------+ 126 sarvieka  staff    4032 30 Jun 18:10 Downloads
+-rw-r--r--    1 sarvieka  staff      10  3 Jul 23:31 hardlink.txt
+-rw-r--r--    1 sarvieka  staff     556 22 Aug  2025 hello_world.java
+-rw-r--r--    1 sarvieka  staff     647 27 Aug  2025 Helloworld.class
+drwx------@  97 sarvieka  staff    3104 29 Apr 09:14 Library
+drwx------    6 sarvieka  staff     192  6 Jul  2025 Movies
+drwx------+   4 sarvieka  staff     128 15 Aug  2025 Music
+-rw-r--r--    1 sarvieka  staff       0 11 Aug  2025 notes.txt
+drwxr-xr-x@   9 sarvieka  staff     288 29 Sep  2025 paddle-or-perish
+drwx------+   5 sarvieka  staff     160  6 Jul  2025 Pictures
+drwxr-xr-x@  22 sarvieka  staff     704 29 Sep  2025 project-1
+drwxr-xr-x@  14 sarvieka  staff     448 27 Sep  2025 project-2
+drwxr-xr-x+   4 sarvieka  staff     128  6 Jul  2025 Public
+drwxr-xr-x   17 sarvieka  staff     544  6 Nov  2025 python
+drwxr-xr-x    5 sarvieka  staff     160  1 Apr 03:35 sakila-db
+-rw-r--r--    1 sarvieka  staff  732422  1 May 01:34 sakila-db.tar.gz
+lrwxr-xr-x    1 sarvieka  staff      12  3 Jul 23:31 softlink.txt -> original.txt
+
+
+Observation:
+After deleting the original file, the hard link continues to function because it references the same inode. The symbolic link becomes broken because it points to a file path that no longer exists.
+
+============================================================
+Conclusion
+============================================================
+
+Hard links directly reference the same inode as the original file, while symbolic links reference the file path. Deleting the original file affects symbolic links but not hard links.

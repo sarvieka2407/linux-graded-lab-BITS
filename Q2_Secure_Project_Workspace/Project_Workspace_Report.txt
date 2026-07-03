@@ -1,0 +1,106 @@
+SECURE PROJECT WORKSPACE REPORT
+
+============================================================
+1. Directory Structure Created
+============================================================
+
+Commands:
+mkdir ProjectWorkspace
+cd ProjectWorkspace
+mkdir Docs Source Backup
+
+Output:
+sarvieka@Sarviekas-MacBook-Air ProjectWorkspace % ls
+Backup	Docs	Source
+
+
+Observation:
+A dedicated workspace was created with separate directories for documentation, source code, and backups. Organizing files into folders improves project management.
+
+============================================================
+2. Files Created
+============================================================
+
+Commands:
+touch Docs/plan.txt
+touch Source/code.txt
+
+Output:
+sarvieka@Sarviekas-MacBook-Air ProjectWorkspace % find .
+.
+./Source
+./Source/code.txt
+./Docs
+./Docs/plan.txt
+./Backup
+
+
+Observation:
+Two empty files were created to represent project documentation and source code. The touch command creates files if they do not already exist.
+
+============================================================
+3. Permissions Before Modification
+============================================================
+
+Command:
+ls -l
+
+Output:
+total 0
+drwxr-xr-x  2 sarvieka  staff  64  3 Jul 23:28 Backup
+drwxr-xr-x  3 sarvieka  staff  96  3 Jul 23:28 Docs
+drwxr-xr-x  3 sarvieka  staff  96  3 Jul 23:28 Source
+
+
+Observation:
+The command displays existing permissions, ownership, and file information before any changes were made.
+
+============================================================
+4. Permissions After Modification
+============================================================
+
+Command:
+chmod 750 Docs
+
+Command:
+ls -ld Docs
+
+Output:
+drwxr-x---  3 sarvieka  staff  96  3 Jul 23:28 Docs
+
+
+Observation:
+Permissions were modified so that only the owner has full access, group members have limited access, and others have no permissions. This improves security.
+
+============================================================
+5. Ownership Details
+============================================================
+
+Command:
+ls -ld Docs
+
+Output:
+drwxr-x---  3 sarvieka  staff  96  3 Jul 23:28 Docs
+
+
+Observation:
+The directory ownership identifies the user and group responsible for managing the directory.
+
+============================================================
+6. Umask
+============================================================
+
+Command:
+umask
+
+Output:
+022
+
+Observation:
+The umask value determines the default permissions assigned to newly created files and directories.
+
+============================================================
+Permission Protection Explanation
+============================================================
+
+Linux permissions help protect sensitive project data by restricting access based on user ownership and group membership. Proper permission settings prevent unauthorized users from viewing or modifying project files.
